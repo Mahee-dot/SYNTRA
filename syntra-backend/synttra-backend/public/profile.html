@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Profile - MoveSmart</title>
+<script src="/app.js"></script>
+<script>checkAuth();</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+                "background": "#FFFDF4",
+                "error": "#ba1a1a",
+                "on-primary": "#ffffff",
+                "tertiary-container": "#613600",
+                "inverse-on-surface": "#f1f0f5",
+                "on-primary-container": "#8fade6",
+                "inverse-primary": "#aac7ff",
+                "secondary": "#675f2e",
+                "on-background": "#1a1b1f",
+                "on-tertiary-container": "#dea062",
+                "error-container": "#ffdad6",
+                "surface-container-highest": "#E8E2C7",
+                "surface-bright": "#FFFDF4",
+                "outline-variant": "#E8E2C7",
+                "on-primary-fixed-variant": "#264679",
+                "surface": "#FFFFFF",
+                "secondary-fixed": "#FFF3B4",
+                "primary-container": "#1F4072",
+                "on-error": "#ffffff",
+                "on-secondary-fixed": "#201c00",
+                "secondary-container": "#FFF3B4",
+                "surface-container": "#FFFFFF",
+                "on-primary-fixed": "#001b3e",
+                "tertiary-fixed": "#ffdcbf",
+                "on-surface": "#1F4072",
+                "tertiary": "#422300",
+                "on-tertiary": "#ffffff",
+                "on-error-container": "#93000a",
+                "primary-fixed": "#d7e3ff",
+                "primary": "#1F4072",
+                "surface-container-high": "#F5F2E1",
+                "inverse-surface": "#2f3034",
+                "outline": "#747780",
+                "secondary-fixed-dim": "#d2c78c",
+                "on-secondary-fixed-variant": "#4e4719",
+                "surface-tint": "#1F4072",
+                "surface-container-lowest": "#ffffff",
+                "primary-fixed-dim": "#aac7ff",
+                "surface-dim": "#dad9de",
+                "on-secondary": "#1F4072",
+                "on-surface-variant": "#43474f",
+                "tertiary-fixed-dim": "#fbb979",
+                "on-tertiary-fixed-variant": "#693c05",
+                "surface-container-low": "#FFFDF4",
+                "on-tertiary-fixed": "#2d1600",
+                "surface-variant": "#E8E2C7"
+        },
+        "borderRadius": {
+                "DEFAULT": "0.25rem",
+                "lg": "0.5rem",
+                "xl": "0.75rem",
+                "full": "9999px"
+        },
+        "spacing": {
+                "stack-md": "12px",
+                "base": "8px",
+                "stack-sm": "4px",
+                "card-padding": "16px",
+                "stack-lg": "24px",
+                "gutter": "12px",
+                "container-margin": "20px"
+        },
+        "fontFamily": {
+                "headline-lg-mobile": ["Plus Jakarta Sans"],
+                "headline-lg": ["Plus Jakarta Sans"],
+                "headline-md": ["Plus Jakarta Sans"],
+                "body-md": ["Plus Jakarta Sans"],
+                "label-md": ["Plus Jakarta Sans"],
+                "body-lg": ["Plus Jakarta Sans"],
+                "label-sm": ["Plus Jakarta Sans"],
+                "display-lg": ["Plus Jakarta Sans"],
+                "label-lg": ["Plus Jakarta Sans"]
+        },
+        "fontSize": {
+                "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                "label-md": ["12px", {"lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "500"}],
+                "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+        }
+      },
+    },
+  }
+</script>
+<style>
+        body {
+            background-color: #FFFDF4; /* Warm Cream Background */
+            color: #1F4072; /* Deep Transit Blue Text */
+            -webkit-tap-highlight-color: transparent;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .custom-shadow {
+            box-shadow: 0 4px 16px rgba(31, 64, 114, 0.08);
+        }
+        .scroll-hide::-webkit-scrollbar {
+            display: none;
+        }
+        .scroll-hide {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-surface flex items-center justify-between px-container-margin h-16 w-full shadow-sm border-b border-outline-variant">
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform" onclick="window.location.href='/index.html'">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Profile</h1>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</header>
+<main class="mt-16 px-container-margin">
+<!-- Profile Header Section -->
+<section class="pt-stack-lg pb-stack-lg flex flex-col items-center">
+<div class="relative">
+<img id="user-avatar" alt="Ananya's Profile" class="w-32 h-32 rounded-full object-cover border-4 border-surface-container-high shadow-lg" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCEHoqWdBUf52k0xB9ejspD4CLwxUpMhNbVvEyge0-XoSxwdYmxv7lgpLUKhguSpwYkrcmrqbsjakqg8j3OJwh3P0OGzG5gP8r0ozOSn3V7RrHpGHjNmHv4RtVLA7PQAErIQoDyuWkrbSLyAVZeMxo14SYrF6zQZ5-bRCoCJLuv1P0BFagBd88lmiA1A7tdssI5FLz1YZ-1xXgLj0Hcf73ezJJyytRNS2i9Xju8kxX4uYnb9gG3Fzfa9x4-DJt8hNy8UhBuAyFEFvrP"/>
+<div class="absolute bottom-1 right-1 bg-primary p-1.5 rounded-full border-2 border-surface">
+<span class="material-symbols-outlined text-[18px] text-on-primary" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<h2 id="user-name" class="mt-stack-md font-headline-lg-mobile text-headline-lg-mobile text-primary text-center">User</h2>
+<div class="flex items-center gap-2 mt-stack-sm">
+<span class="bg-primary-container text-on-primary px-3 py-1 rounded-full font-label-lg text-label-lg">Verified Commuter</span>
+</div>
+</section>
+<!-- Sustainability Dashboard -->
+<section class="mt-stack-lg">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-stack-md">Sustainability Dashboard</h3>
+<div class="grid grid-cols-2 gap-gutter">
+<div class="col-span-2 bg-surface p-card-padding rounded-xl flex items-center gap-4 custom-shadow border border-outline-variant">
+<div class="bg-primary-container text-on-primary p-3 rounded-full">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">eco</span>
+</div>
+<div>
+<p id="carbon-saved" class="font-headline-md text-headline-md text-primary">0g CO2 Saved</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Contribution to greener Earth</p>
+</div>
+</div>
+<div class="bg-surface p-card-padding rounded-xl custom-shadow border border-outline-variant">
+<div class="bg-secondary-container text-on-secondary w-fit p-2 rounded-lg mb-2">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Amount Saved</p>
+<p id="amount-saved" class="font-headline-md text-headline-md text-primary">₹0</p>
+</div>
+<div class="bg-surface p-card-padding rounded-xl custom-shadow border border-outline-variant">
+<div class="bg-secondary-container text-on-secondary w-fit p-2 rounded-lg mb-2">
+<span class="material-symbols-outlined">directions_transit</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Premium Status</p>
+<p id="membership-status" class="font-headline-md text-headline-md text-primary">Regular</p>
+</div>
+</div>
+</section>
+<!-- Badges Earned -->
+<section class="mt-stack-lg overflow-hidden">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-stack-md">Badges Earned</h3>
+<div class="flex gap-stack-md overflow-x-auto scroll-hide pb-2">
+<div class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center border-2 border-primary">
+<span class="material-symbols-outlined text-[32px] text-on-primary" style="font-variation-settings: 'FILL' 1;">forest</span>
+</div>
+<span class="font-label-md text-label-md text-center">Eco-Warrior</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-20 h-20 bg-secondary-container rounded-full flex items-center justify-center border-2 border-secondary">
+<span class="material-symbols-outlined text-[32px] text-secondary" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+</div>
+<span class="font-label-md text-label-md text-center">Safety First</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-20 h-20 bg-surface-container-highest rounded-full flex items-center justify-center border-2 border-primary-container">
+<span class="material-symbols-outlined text-[32px] text-primary" style="font-variation-settings: 'FILL' 1;">flight</span>
+</div>
+<span class="font-label-md text-label-md text-center">Frequent Flyer</span>
+</div>
+<div class="flex-shrink-0 flex flex-col items-center gap-2">
+<div class="w-20 h-20 bg-surface-container-high rounded-full flex items-center justify-center border-2 border-outline-variant">
+<span class="material-symbols-outlined text-[32px] text-outline" style="font-variation-settings: 'FILL' 0;">workspace_premium</span>
+</div>
+<span class="font-label-md text-label-md text-center opacity-50">Locked</span>
+</div>
+</div>
+</section>
+<!-- Travel History -->
+<section class="mt-stack-lg">
+<div class="flex justify-between items-center mb-stack-md">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Travel History</h3>
+<button class="font-label-lg text-label-lg text-primary font-bold" onclick="window.location.href='/index.html'">Plan Trip</button>
+</div>
+<div id="history-list" class="space-y-stack-md">
+    <p class="text-xs text-on-surface-variant italic">No travel history found.</p>
+</div>
+</section>
+<!-- Safety & Emergency -->
+<section class="mt-stack-lg">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-stack-md">Safety &amp; Emergency</h3>
+<div class="space-y-stack-sm">
+<button onclick="window.location.href='/safety.html'" class="w-full flex items-center justify-between p-card-padding bg-surface rounded-xl hover:bg-surface-container-high transition-colors text-left custom-shadow border border-outline-variant">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-error">contact_emergency</span>
+<span class="font-body-md text-body-md font-medium text-primary">Manage Emergency Contacts</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</button>
+</div>
+</section>
+<!-- Settings Shortcuts -->
+<section class="mt-stack-lg">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-stack-md">Settings</h3>
+<div class="bg-surface rounded-xl overflow-hidden custom-shadow border border-outline-variant">
+<div class="p-card-padding border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+<span class="font-body-md text-body-md text-primary">Language</span>
+</div>
+<span class="font-label-lg text-label-lg text-primary font-bold">English / Hindi</span>
+</div>
+<div class="p-card-padding border-b border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant">contrast</span>
+<span class="font-body-md text-body-md text-primary">High Contrast</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer" onclick="this.querySelector('.toggle-dot').classList.toggle('translate-x-5'); this.querySelector('.toggle-bg').classList.toggle('bg-primary');">
+<div class="toggle-bg w-11 h-6 bg-outline-variant rounded-full transition-colors"></div>
+<div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full transition-transform shadow-sm"></div>
+</div>
+</div>
+<div class="p-card-padding flex items-center justify-between bg-surface-container-high/30">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">female</span>
+<span class="font-body-md text-body-md font-bold text-secondary">Women Safety Mode</span>
+</div>
+<div class="relative inline-flex items-center cursor-pointer" onclick="this.querySelector('.toggle-dot').classList.toggle('translate-x-5'); this.querySelector('.toggle-bg').classList.toggle('bg-secondary');">
+<div class="toggle-bg w-11 h-6 bg-secondary/30 rounded-full transition-colors"></div>
+<div class="toggle-dot absolute left-0.5 top-0.5 bg-white w-5 h-5 rounded-full transition-transform shadow-sm"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Logout Button -->
+<button id="logout-btn" class="mt-stack-lg w-full py-4 text-error font-headline-md text-headline-md text-center hover:bg-red-50 rounded-xl transition-colors">
+            Sign Out
+        </button>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe bg-surface shadow-[0_-4px_16px_rgba(31,64,114,0.08)] rounded-t-xl border-t border-outline-variant">
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined">directions_transit</span>
+<span class="font-label-md text-label-md">Routes</span>
+</button>
+<button class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors active:scale-90 transition-transform px-2 py-1 rounded-lg">
+<span class="material-symbols-outlined">security</span>
+<span class="font-label-md text-label-md">Safety</span>
+</button>
+<button class="flex flex-col items-center justify-center bg-primary-container text-on-primary rounded-full px-5 py-1 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">person</span>
+<span class="font-label-md text-label-md">Profile</span>
+</button>
+</nav>
+<script>
+        async function loadProfileData() {
+            const profile = await fetchUserProfile();
+            if (profile) {
+                document.getElementById('user-name').innerText = profile.name;
+                if (profile.avatarUrl) {
+                    document.getElementById('user-avatar').src = profile.avatarUrl;
+                }
+                
+                // Fetch Stats
+                try {
+                    const statsRes = await fetch('/api/v1/users/stats', { headers: getHeaders() });
+                    const stats = await statsRes.json();
+                    if (stats.success && stats.data) {
+                        document.getElementById('membership-status').innerText = stats.data.isPremium ? 'Premium' : 'Regular';
+                    }
+                } catch (e) {
+                    console.error('Error fetching user stats:', e);
+                }
+
+                // Fetch Carbon Summary
+                try {
+                    const carbonRes = await fetch('/api/v1/carbon/monthly', { headers: getHeaders() });
+                    const carbon = await carbonRes.json();
+                    if (carbon.success && carbon.data) {
+                        document.getElementById('carbon-saved').innerText = `${carbon.data.totalCo2Saved.toFixed(0)}g CO2 Saved`;
+                        document.getElementById('amount-saved').innerText = `₹${carbon.data.totalFareSaved.toFixed(0)}`;
+                    }
+                } catch (e) {
+                    console.error('Error fetching carbon savings:', e);
+                }
+
+                // Fetch Travel History
+                try {
+                    const histRes = await fetch('/api/v1/journeys/history', { headers: getHeaders() });
+                    const hist = await histRes.json();
+                    if (hist.success && hist.data && hist.data.data.length > 0) {
+                        const historyContainer = document.getElementById('history-list');
+                        historyContainer.innerHTML = '';
+                        hist.data.data.forEach(item => {
+                            const dateStr = new Date(item.createdAt).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+                            const icon = item.destination.address.toLowerCase().includes('home') ? 'home' : 'location_on';
+                            
+                            const div = document.createElement('div');
+                            div.className = 'bg-surface p-card-padding rounded-xl flex items-center gap-4 custom-shadow border border-outline-variant';
+                            div.innerHTML = `
+                                <div class="bg-primary text-on-primary p-2 rounded-lg">
+                                    <span class="material-symbols-outlined">${icon}</span>
+                                </div>
+                                <div class="flex-1">
+                                    <p class="font-body-md text-body-md font-semibold text-primary truncate max-w-[200px]" title="${item.destination.address}">${item.destination.address.split(',')[0]}</p>
+                                    <p class="font-label-md text-label-md text-on-surface-variant">Status: ${item.status} • ${dateStr}</p>
+                                </div>
+                                <span class="font-label-lg text-label-lg text-primary font-bold">₹${item.actualFare || 30}</span>
+                            `;
+                            historyContainer.appendChild(div);
+                        });
+                    }
+                } catch (e) {
+                    console.error('Error loading travel history:', e);
+                }
+            }
+        }
+
+        // Logout wiring
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            if (confirm('Are you sure you want to sign out?')) {
+                logout();
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', loadProfileData);
+    </script>
+</body></html>

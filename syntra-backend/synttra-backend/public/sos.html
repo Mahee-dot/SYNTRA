@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>SOS Active | Safety Guard</title>
+<script src="/app.js"></script>
+<script>checkAuth();</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#FFFDF4",
+                        "primary": "#1F4072",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#1F4072",
+                        "on-primary-container": "#ffffff",
+                        "secondary": "#FFF3B4",
+                        "on-secondary": "#1F4072",
+                        "secondary-container": "#FFF3B4",
+                        "on-secondary-container": "#1F4072",
+                        "surface": "#FFFFFF",
+                        "on-surface": "#1F4072",
+                        "outline": "#E8E2C7",
+                        "sos-red": "#C84D4D",
+                        "on-surface-variant": "#4E4E4E",
+                        "inverse-surface": "#1F4072",
+                        "inverse-on-surface": "#FFFDF4"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "container-margin": "20px",
+                        "card-padding": "16px",
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "4px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "eta-display": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "eta-display": ["22px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.33); opacity: 0.8; }
+            80%, 100% { opacity: 0; }
+        }
+        @keyframes pulse-dot {
+            0% { transform: scale(0.8); }
+            50% { transform: scale(1); }
+            100% { transform: scale(0.8); }
+        }
+        .animate-sos-pulse {
+            animation: pulse-dot 1.25s cubic-bezier(0.455, 0.03, 0.515, 0.955) -.4s infinite;
+        }
+        .animate-sos-ring {
+            animation: pulse-ring 1.25s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        .countdown-circle {
+            transition: stroke-dashoffset 1s linear;
+        }
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+</head>
+<body class="bg-primary font-body-md text-on-primary select-none overflow-hidden h-screen w-full flex flex-col">
+<!-- Top App Bar -->
+<header class="w-full top-0 sticky z-[60] bg-primary-container shadow-[0px_4px_16px_rgba(0,0,0,0.1)]">
+<div class="flex items-center justify-between px-container-margin py-base w-full">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-secondary text-headline-md" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-headline-md text-headline-md font-bold text-on-primary">Safety Guard</span>
+</div>
+<div class="flex items-center gap-stack-lg">
+<button class="active:scale-95 transition-transform duration-200 hover:opacity-80">
+<span class="material-symbols-outlined text-secondary text-headline-md">emergency_share</span>
+</button>
+</div>
+</div>
+</header>
+<!-- Main Content: Map & SOS Overlay -->
+<main class="relative flex-grow w-full flex flex-col items-center justify-between overflow-hidden">
+<!-- Background Map with Transit Blue Tint Overlay -->
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-primary/40 z-10 pointer-events-none"></div>
+<img class="w-full h-full object-cover" data-alt="A detailed dark-themed satellite map of a metropolitan city grid with glowing red street outlines and a prominent pulsating distress beacon marker. The atmosphere is intense and high-urgency, using a deep plum and high-contrast red color palette to emphasize the emergency state. The visual style is modern, sharp, and data-driven." data-location="New York" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1q3i3uHE3YjO5JkLTvCwto6FoE5MJKjWcUUwcxutYuzxiWaSHDbSQODwpxmh4rdGoXnc-H2EMHAyGw_fpOClxH-1BxT7_OhaFGmxKPZ1W9Vlkig5CHSTn9nqw7khdmIzo6p_4Hcygj0otpjV0YBGeO_2uudfuUqfzrbqxrZYVKDTiT25rmUHthQhIXsrx_TSsz1xkS8GyXHnJdQY4yfdiZGiQHiXimJcdgYMDf-nCs-k9aKoWkluYf1hC0ueCdl3rNvZqP2QzT9NI"/>
+</div>
+<!-- Upper SOS Section: Status & Pulse -->
+<div class="relative z-20 w-full pt-stack-lg px-container-margin flex flex-col items-center gap-stack-lg">
+<!-- Pulsing SOS Indicator -->
+<div class="relative w-32 h-32 flex items-center justify-center">
+<div class="absolute w-full h-full rounded-full bg-sos-red animate-sos-ring"></div>
+<div class="absolute w-24 h-24 rounded-full bg-sos-red animate-sos-ring" style="animation-delay: -0.5s;"></div>
+<div class="relative w-20 h-20 bg-sos-red rounded-full flex items-center justify-center shadow-lg animate-sos-pulse">
+<span class="text-white font-headline-md text-headline-md font-extrabold tracking-tighter">SOS</span>
+</div>
+</div>
+<!-- Urgent Status Text -->
+<div class="text-center space-y-base">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-white leading-tight">SOS MODE ACTIVE</h1>
+<p class="font-body-md text-secondary max-w-[280px] mx-auto opacity-90">
+                    Sending your location to police and emergency contacts...
+                </p>
+</div>
+</div>
+<!-- Middle Section: Countdown Timer -->
+<div class="relative z-20 bg-primary/90 backdrop-blur-xl border border-outline/30 rounded-3xl p-card-padding shadow-xl w-[calc(100%-40px)] flex items-center gap-stack-lg">
+<div class="relative w-16 h-16 shrink-0">
+<svg class="w-16 h-16 transform -rotate-90">
+<circle class="text-white/20" cx="32" cy="32" fill="transparent" r="28" stroke="currentColor" stroke-width="4"></circle>
+<circle class="text-secondary countdown-circle" cx="32" cy="32" fill="transparent" id="timer-stroke" r="28" stroke="currentColor" stroke-dasharray="176" stroke-dashoffset="0" stroke-width="4"></circle>
+</svg>
+<div class="absolute inset-0 flex items-center justify-center">
+<span class="text-headline-md font-headline-md text-white" id="countdown-number">10</span>
+</div>
+</div>
+<div>
+<p class="text-white font-label-lg text-label-lg">Cancel Countdown</p>
+<p class="text-secondary/80 text-label-md">Dispatching in progress</p>
+</div>
+</div>
+<!-- Bottom Section: Contacts & Big Cancel Button -->
+<div class="relative z-20 w-full bg-surface border-t border-outline px-container-margin pt-stack-lg pb-10 rounded-t-[40px] shadow-[0px_-8px_24px_rgba(0,0,0,0.1)]">
+<!-- Contact Mini-list -->
+<div class="flex flex-col gap-stack-md mb-stack-lg">
+<p class="text-on-surface-variant font-label-md text-label-md uppercase tracking-wider text-center">Alerting 3 Emergency Contacts</p>
+<div class="flex justify-center -space-x-3">
+<div class="relative group">
+<img class="w-12 h-12 rounded-full border-2 border-surface object-cover" data-alt="Close up portrait of a supportive female friend with a kind expression." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB1CdVO1n43Lp6jir3Hy4-uKrV9HnVdZdDlxKYwDv5zuIR3u78crdMm2M2mzdSrfOJs_7Ez8aYXoaN66XQTBE4eWnaOl03zDmZ-yWPxs6-Qgj-inqc10HggkK-UUbibFvak6zGuEhtVJ0Dm-W5CRawQoaZEe-SazZtgVKnPXIrymz8KwpBJvfpFIxulrfB6f2cCfTEATEXLpMEAb1XcRoxbyt_vkZbnWvR4A8ZkMUfaAshyftcmtsLOjnOkvyRLRFDZKKXYjUDZFWby"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-3 h-3 rounded-full border-2 border-surface"></div>
+</div>
+<div class="relative group">
+<img class="w-12 h-12 rounded-full border-2 border-surface object-cover" data-alt="Professional studio portrait of a reliable emergency contact person." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDZOgisjCuQ9HI58e-o6r-OAQGScXhYriROG-B8o6DM2yD6hLVlp03vVt5TjXE4f1ixW6KFz6LJ8word1OywsuRBmv3Nv5rdEYLJmWQtYNTRA3kZUXZGxDjK9c4P2TNgY8lRgXp-x3-csTjuoEGe5VWQIGR2jaMLKG7xQp_-QxwMBaJXcXbzXdWCzI4OyGctHxMC60aMQ4TINotZqgiiDUep8rUIMpuL5Qug4GpQG5ZYcKMoNiiiskDvAsRQFckiFA76-B8SfVLM8r8"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-3 h-3 rounded-full border-2 border-surface"></div>
+</div>
+<div class="relative group">
+<img class="w-12 h-12 rounded-full border-2 border-surface object-cover" data-alt="Portrait of an older trusted family member representing safety and reliability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIjGLqd8iJomRoAlbxXX3YctA57VARaupcG7KXrupAjiFPiYx_HPb1aw5vShno_-xjCYnuiFK16lI8vyF0wGWX6qxXHp2MSJiD5YFBVwkLSBoqfRx4hr3nKziOiPr7N_WRbMNZoTq2WjnPlgH3gv75IX89yY-dKcGD7rZ5b0ekATHjbCrzNu_3Gihd6gUDirtTaBDbkrHQsEL03Kwy4rFBY_HeUrDQN-ulQRN9C0JroDM_2rRDbYvsXJ1LpLpTKh_6tSwQp4jvDW4y"/>
+<div class="absolute -bottom-1 -right-1 bg-green-500 w-3 h-3 rounded-full border-2 border-surface"></div>
+</div>
+</div>
+</div>
+<!-- Big Cancel Button -->
+<button class="w-full bg-primary text-on-primary font-headline-md text-headline-md py-stack-lg rounded-2xl active:scale-95 transition-all duration-200 flex items-center justify-center gap-stack-md shadow-2xl" id="cancel-btn">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">close</span>
+                CANCEL SOS
+            </button>
+<p class="text-center text-on-surface-variant text-label-md mt-stack-md opacity-60">Hold to prevent accidental cancellation</p>
+</div>
+</main>
+<!-- Interactive Countdown Script -->
+<script>
+        let timeLeft = 10;
+        const countdownNum = document.getElementById('countdown-number');
+        const timerStroke = document.getElementById('timer-stroke');
+        const totalLength = 176; // Circumference for r=28 (2 * pi * 28)
+
+        const timer = setInterval(() => {
+            timeLeft -= 1;
+            countdownNum.innerText = timeLeft;
+            
+            // Calculate offset for the stroke
+            const offset = totalLength - (timeLeft / 10) * totalLength;
+            timerStroke.style.strokeDashoffset = offset;
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                countdownNum.innerText = "!";
+                document.querySelector('h1').innerText = "AUTHORITIES DISPATCHED";
+            }
+        }, 1000);
+
+        // Cancel Button Action
+        const cancelBtn = document.getElementById('cancel-btn');
+        cancelBtn.addEventListener('click', async () => {
+            if (confirm("Are you sure you want to cancel the SOS alert?")) {
+                clearInterval(timer);
+                
+                // Get active SOS info
+                const activeSos = localStorage.getItem('activeSos');
+                if (activeSos) {
+                    const sos = JSON.parse(activeSos);
+                    if (sos.id && sos.id !== 'mock-sos') {
+                        try {
+                            await fetch(`/api/v1/safety/sos/${sos.id}/resolve`, {
+                                method: 'POST',
+                                headers: getHeaders()
+                            });
+                        } catch (err) {
+                            console.error('Error resolving SOS on backend:', err);
+                        }
+                    }
+                    localStorage.removeItem('activeSos');
+                }
+                
+                // Go to home page
+                window.location.href = '/index.html';
+            }
+        });
+    </script>
+</body></html>

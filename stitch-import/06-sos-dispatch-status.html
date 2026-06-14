@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-animation {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#FFFDF4",
+                        "primary": "#1F4072",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#D7E3FF",
+                        "on-primary-container": "#001B3E",
+                        "secondary": "#675F2E",
+                        "secondary-container": "#FFF3B4",
+                        "on-secondary-container": "#201C00",
+                        "surface": "#FFFFFF",
+                        "on-surface": "#1A1B1F",
+                        "surface-variant": "#E7E2D3",
+                        "on-surface-variant": "#44474E",
+                        "outline": "#74777F",
+                        "outline-variant": "#E8E2C7",
+                        "error": "#BA1A1A",
+                        "on-error": "#FFFFFF",
+                        "error-container": "#FFDAD6",
+                        "on-error-container": "#410002"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "container-margin": "20px",
+                        "card-padding": "16px",
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "4px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "eta-display": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "eta-display": ["22px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- Top AppBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-30">
+<div class="flex items-center justify-between px-container-margin py-base w-full h-16">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-headline-md" data-icon="security">security</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Safety Guard</h1>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="emergency_share">emergency_share</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-[1140px] mx-auto px-container-margin py-stack-lg">
+<!-- Success State Header -->
+<section class="flex flex-col items-center text-center mb-stack-lg">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-stack-md shadow-sm">
+<span class="material-symbols-outlined text-on-primary-container text-[40px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-stack-sm md:font-headline-lg md:text-headline-lg">Alerts Dispatched</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[320px]">Your emergency contacts and local services have been notified of your location and status.</p>
+</section>
+<!-- Dynamic Map/Status Area -->
+<section class="mb-stack-lg">
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-md border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A detailed digital navigation map showing a simplified urban grid with a soft pearl beige and warm ivory color scheme. A prominent pulsing deep plum location marker indicates the user's current position, surrounded by a subtle circular safety perimeter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw91yNRwhQCpfnMAr594KxUnEdKNM7fFrkCOyn7n9iDyYYL3D32GPgQQhcBBE6bgmwC9rw6GGDjyH-i8Outivh--iIkWQvZ77wj3RLhMXwE9jwfwo5dPzsUptQkXxiHGnYwU3hIzIVC-G2F_7yX-yDx9ydvh6r1rqzA0737jy_sjyq_OCvQhS4XgrCK3tSAVCYyvDXzT6jsoafCP8wFd-qZ7Y0lT3jEUTZlmZvK1CciRLXbULfN07832mgQ2LMaH4GhpNspBCibCd0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"></div>
+<div class="absolute bottom-base left-base bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2 border border-outline-variant">
+<span class="w-2 h-2 bg-error rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md text-primary">Live Location Sharing Active</span>
+</div>
+</div>
+</section>
+<!-- Contacts Status List -->
+<section class="space-y-stack-md mb-stack-lg">
+<h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-base">Alert Status</h3>
+<!-- Contact Card: Arjun -->
+<div class="bg-surface p-card-padding rounded-xl border border-outline-variant flex items-center justify-between hover:bg-secondary-container/30 transition-all">
+<div class="flex items-center gap-stack-md">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover grayscale-[0.3]" data-alt="A professional headshot of a young man named Arjun" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn_rwDCql9Y9A6uMSaVY4Vp_Q4ei3aRS8um9g5FU_CRSGxhFWEzLaCeczh2iuYfjjg-r5HTm0VE-ceKD3KwdPimrnfRnpz5biF32qyvQKGGrbRuqjoX2GK-cI9HbMzMDj1D5sjofszytiGvx3u_XvGQjB37Dj13HxLZH7DP18LEUL1lf2IyECwvcnL8BHmagYs0dHtnul_wwiKpGlurRJgWqMwMiCsIeBJ_Up50gGRt7mLj980jGRgTHFU3GqQxJb2RuUUkGdytmgw"/>
+<div class="absolute -bottom-1 -right-1 bg-surface rounded-full p-0.5 border border-outline-variant">
+<span class="material-symbols-outlined text-secondary text-base" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Arjun</p>
+<p class="font-body-md text-body-md text-secondary">Alert Received</p>
+</div>
+</div>
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-secondary-container hover:bg-secondary-container/80 transition-colors text-on-secondary-container">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</button>
+</div>
+<!-- Contact Card: Police -->
+<div class="bg-surface p-card-padding rounded-xl border border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="w-12 h-12 rounded-full bg-primary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary-container" data-icon="local_police">local_police</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Local Authorities</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Notified • 11:42 PM</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-outline" data-icon="schedule">schedule</span>
+</div>
+<!-- Contact Card: Riya -->
+<div class="bg-surface p-card-padding rounded-xl border-l-4 border-l-error border-y border-r border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-stack-md">
+<div class="relative">
+<img class="w-12 h-12 rounded-full object-cover" data-alt="A portrait of a young woman named Riya" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAVzZ8lQQ1ThF6-HZYTrI5mgSOsBs59jVqietLl3kh5fUVGx56wyvwxxTLG5_DhREEBY4kyPeaMZV5qfBA7uE5EIHfzoX_dRLY4zYub2Jh_kymvJ30Z6hpzSikMonkpuU89btiEAHoSbgDUZNVEZTwoTeeB2iAvKLb6o32_kxVlYf1xU4F1x1OGCGu3pqYVqYCS9Y-W97IeDni-KtWB30T-uj9RW9Z-OwfuVAI1BMgcdHfk1YUIFJJqhocxV4pSj74i8jXiIKlZQzSh"/>
+<span class="absolute top-0 right-0 block h-3 w-3 rounded-full bg-error ring-2 ring-surface animate-pulse"></span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg text-on-surface">Riya</p>
+<p class="font-body-md text-body-md text-error font-medium">Call in progress...</p>
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 rounded-full flex items-center justify-center bg-error-container text-on-error-container hover:bg-error-container/80 transition-colors">
+<span class="material-symbols-outlined" data-icon="call_end">call_end</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Actions -->
+<section class="space-y-stack-md mt-auto pt-stack-lg">
+<button class="w-full bg-error text-white py-4 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-stack-md pulse-animation shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="phone_forwarded" data-weight="fill" style="font-variation-settings: 'FILL' 1;">phone_forwarded</span>
+                Call Emergency Services
+            </button>
+<button class="w-full bg-primary text-white py-4 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-stack-md shadow-md hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                I am safe now
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full h-16 flex justify-around items-center px-4 pb-safe bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_with_heart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-label-md">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Spacer for fixed bottom nav -->
+<div class="h-16 w-full"></div>
+<script>
+        // Micro-interaction for buttons
+        const buttons = document.querySelectorAll('button');
+        buttons.forEach(btn => {
+            if (btn.textContent.includes('I am safe now')) {
+                btn.onclick = () => {
+                   const confirmed = confirm("Are you sure you want to end the emergency alert? All contacts will be notified that you are safe.");
+                   if(confirmed) {
+                       btn.disabled = true;
+                       btn.classList.add('opacity-50');
+                       btn.innerHTML = '<span class="material-symbols-outlined animate-spin" data-icon="sync">sync</span> Updating status...';
+                       setTimeout(() => {
+                           alert("Emergency protocol terminated. Status updated to 'Safe'.");
+                           window.location.reload();
+                       }, 2000);
+                   }
+                }
+            }
+        });
+    </script>
+</body></html>

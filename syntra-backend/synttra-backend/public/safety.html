@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+
+<title>Safety Guard | SYNTRA</title>
+<script src="/app.js"></script>
+<script>checkAuth();</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-animation {
+            animation: pulse-ring 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(186, 26, 26, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(186, 26, 26, 0); }
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "background": "#FFFDF4",
+                        "primary": "#1F4072",
+                        "on-primary": "#ffffff",
+                        "primary-container": "#D7E3FF",
+                        "on-primary-container": "#001B3E",
+                        "secondary": "#675F2E",
+                        "secondary-container": "#FFF3B4",
+                        "on-secondary-container": "#201C00",
+                        "surface": "#FFFFFF",
+                        "on-surface": "#1A1B1F",
+                        "surface-variant": "#E7E2D3",
+                        "on-surface-variant": "#44474E",
+                        "outline": "#74777F",
+                        "outline-variant": "#E8E2C7",
+                        "error": "#BA1A1A",
+                        "on-error": "#FFFFFF",
+                        "error-container": "#FFDAD6",
+                        "on-error-container": "#410002"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "container-margin": "20px",
+                        "card-padding": "16px",
+                        "base": "8px",
+                        "stack-lg": "24px",
+                        "stack-sm": "4px",
+                        "gutter": "12px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "eta-display": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "eta-display": ["22px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-on-surface font-body-md min-h-screen flex flex-col">
+<!-- Top AppBar -->
+<header class="w-full top-0 sticky bg-surface border-b border-outline-variant z-30">
+<div class="flex items-center justify-between px-container-margin py-base w-full h-16">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary text-headline-md" data-icon="security">security</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary">Safety Guard</h1>
+</div>
+<button class="text-primary hover:opacity-80 transition-opacity active:scale-95 transition-transform duration-200">
+<span class="material-symbols-outlined" data-icon="emergency_share">emergency_share</span>
+</button>
+</div>
+</header>
+<main class="flex-grow w-full max-w-[1140px] mx-auto px-container-margin py-stack-lg">
+<!-- Success State Header -->
+<section class="flex flex-col items-center text-center mb-stack-lg">
+<div class="w-20 h-20 bg-primary-container rounded-full flex items-center justify-center mb-stack-md shadow-sm">
+<span class="material-symbols-outlined text-on-primary-container text-[40px]" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-stack-sm md:font-headline-lg md:text-headline-lg">Alerts Dispatched</h2>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-[320px]">Your emergency contacts and local services have been notified of your location and status.</p>
+</section>
+<!-- Dynamic Map/Status Area -->
+<section class="mb-stack-lg">
+<div class="relative w-full h-48 rounded-xl overflow-hidden shadow-md border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A detailed digital navigation map showing a simplified urban grid with a soft pearl beige and warm ivory color scheme. A prominent pulsing deep plum location marker indicates the user's current position, surrounded by a subtle circular safety perimeter." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCw91yNRwhQCpfnMAr594KxUnEdKNM7fFrkCOyn7n9iDyYYL3D32GPgQQhcBBE6bgmwC9rw6GGDjyH-i8Outivh--iIkWQvZ77wj3RLhMXwE9jwfwo5dPzsUptQkXxiHGnYwU3hIzIVC-G2F_7yX-yDx9ydvh6r1rqzA0737jy_sjyq_OCvQhS4XgrCK3tSAVCYyvDXzT6jsoafCP8wFd-qZ7Y0lT3jEUTZlmZvK1CciRLXbULfN07832mgQ2LMaH4GhpNspBCibCd0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"></div>
+<div class="absolute bottom-base left-base bg-surface/90 backdrop-blur-md px-3 py-1 rounded-full flex items-center gap-2 border border-outline-variant">
+<span class="w-2 h-2 bg-error rounded-full animate-pulse"></span>
+<span class="font-label-md text-label-md text-primary">Live Location Sharing Active</span>
+</div>
+</div>
+</section>
+<!-- SOS Active Dispatch Section -->
+<section id="sos-dispatch-section" class="hidden space-y-stack-md mb-stack-lg">
+    <h3 class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider mb-base">Active SOS Status</h3>
+    <div id="sos-contacts-list" class="space-y-stack-md">
+        <!-- Dispatched contacts will render here -->
+    </div>
+</section>
+
+<!-- Manage Emergency Contacts Section -->
+<section class="mb-stack-lg bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm space-y-stack-md">
+    <h3 class="font-label-lg text-label-lg text-primary font-bold uppercase tracking-wider">Emergency Contacts</h3>
+    
+    <!-- Contacts List -->
+    <div id="contacts-list" class="space-y-2">
+        <p class="text-xs text-on-surface-variant italic">No emergency contacts configured yet.</p>
+    </div>
+
+    <!-- Add Contact Form -->
+    <form id="add-contact-form" class="space-y-3 pt-3 border-t border-outline-variant">
+        <p class="text-xs font-bold text-primary">Add Emergency Contact</p>
+        <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="contact-name" placeholder="Name" required class="bg-background border border-outline-variant rounded-lg p-2 text-xs focus:ring-1 focus:ring-primary w-full">
+            <input type="text" id="contact-phone" placeholder="Phone" required class="bg-background border border-outline-variant rounded-lg p-2 text-xs focus:ring-1 focus:ring-primary w-full">
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+            <input type="text" id="contact-relationship" placeholder="Relationship (e.g. Friend, Parent)" class="bg-background border border-outline-variant rounded-lg p-2 text-xs focus:ring-1 focus:ring-primary w-full">
+            <button type="submit" class="bg-primary text-on-primary py-2 rounded-lg text-xs font-bold hover:opacity-95 transition-opacity">Add Contact</button>
+        </div>
+    </form>
+</section>
+
+<!-- Report Safety Issue Section -->
+<section class="mb-stack-lg bg-white p-card-padding rounded-xl border border-outline-variant shadow-sm space-y-stack-md">
+    <h3 class="font-label-lg text-label-lg text-primary font-bold uppercase tracking-wider">Report Safety Issue</h3>
+    <p class="text-xs text-on-surface-variant">Report unsafe stops, harassment, or infrastructure issues directly to the community safety database.</p>
+    
+    <form id="safety-report-form" class="space-y-3">
+        <div>
+            <label class="block text-[10px] font-bold text-primary uppercase mb-1">Issue Type</label>
+            <select id="report-type" class="w-full bg-background border border-outline-variant rounded-lg p-2 text-xs focus:ring-1 focus:ring-primary">
+                <option value="Poor Lighting">Poor Lighting</option>
+                <option value="Harassment">Harassment / Unsafe Crowd</option>
+                <option value="Suspicious Activity">Suspicious Activity</option>
+                <option value="No Security Guard">No Security / CCTV</option>
+                <option value="Obstruction">Road/Stop Blocked</option>
+            </select>
+        </div>
+        <div>
+            <label class="block text-[10px] font-bold text-primary uppercase mb-1">Details</label>
+            <textarea id="report-desc" placeholder="Describe the safety concern..." required class="w-full h-20 bg-background border border-outline-variant rounded-lg p-2 text-xs focus:ring-1 focus:ring-primary resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full bg-primary text-on-primary py-2.5 rounded-lg text-xs font-bold hover:opacity-95 transition-all">Submit Community Report</button>
+    </form>
+</section>
+<!-- Actions -->
+<section class="space-y-stack-md mt-auto pt-stack-lg">
+<button class="w-full bg-error text-white py-4 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-stack-md pulse-animation shadow-lg active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="phone_forwarded" data-weight="fill" style="font-variation-settings: 'FILL' 1;">phone_forwarded</span>
+                Call Emergency Services
+            </button>
+<button class="w-full bg-primary text-white py-4 rounded-full font-label-lg text-label-lg flex items-center justify-center gap-stack-md shadow-md hover:bg-primary/90 transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+                I am safe now
+            </button>
+</section>
+</main>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 w-full h-16 flex justify-around items-center px-4 pb-safe bg-surface border-t border-outline-variant z-50">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="map">map</span>
+<span class="font-label-md text-label-md">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="shield_with_heart" data-weight="fill" style="font-variation-settings: 'FILL' 1;">security</span>
+<span class="font-label-md text-label-md">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:text-primary transition-all px-4 py-1" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-label-md text-label-md">Settings</span>
+</a>
+</nav>
+<!-- Spacer for fixed bottom nav -->
+<div class="h-16 w-full"></div>
+<script>
+        // Check if an SOS is active
+        function checkActiveSos() {
+            const activeSos = localStorage.getItem('activeSos');
+            const dispatchSection = document.getElementById('sos-dispatch-section');
+            const successHeader = document.querySelector('main > section:first-of-type'); // alerts dispatched
+            const liveMap = document.querySelector('main > section:nth-of-type(2)'); // location sharing map
+
+            if (activeSos) {
+                dispatchSection.classList.remove('hidden');
+                successHeader.classList.remove('hidden');
+                liveMap.classList.remove('hidden');
+                renderActiveSosContacts();
+            } else {
+                dispatchSection.classList.add('hidden');
+                successHeader.classList.add('hidden');
+                liveMap.classList.add('hidden');
+            }
+        }
+
+        function renderActiveSosContacts() {
+            const container = document.getElementById('sos-contacts-list');
+            container.innerHTML = `
+                <!-- Mock active contacts notified -->
+                <div class="bg-surface p-card-padding rounded-xl border border-outline-variant flex items-center justify-between">
+                    <div class="flex items-center gap-stack-md">
+                        <div class="w-10 h-10 bg-primary-container rounded-full flex items-center justify-center text-on-primary-container">
+                            <span class="material-symbols-outlined">local_police</span>
+                        </div>
+                        <div>
+                            <p class="font-label-lg text-on-surface">Emergency Services</p>
+                            <p class="text-xs text-secondary">Dispatch request received</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Fetch contacts list
+        async function loadContacts() {
+            try {
+                const res = await fetch('/api/v1/safety/contacts', {
+                    headers: getHeaders()
+                });
+                const result = await res.json();
+                if (result.success && result.data) {
+                    const container = document.getElementById('contacts-list');
+                    if (result.data.length === 0) {
+                        container.innerHTML = '<p class="text-xs text-on-surface-variant italic">No emergency contacts configured.</p>';
+                        return;
+                    }
+                    container.innerHTML = '';
+                    result.data.forEach(c => {
+                        const div = document.createElement('div');
+                        div.className = 'bg-surface p-3 rounded-lg border border-outline-variant flex items-center justify-between text-xs';
+                        div.innerHTML = `
+                            <div>
+                                <span class="font-bold text-primary">${c.name}</span> 
+                                <span class="text-on-surface-variant ml-1">(${c.relationship || 'Contact'})</span>
+                                <p class="text-[10px] text-gray-500">${c.phone}</p>
+                            </div>
+                            <button onclick="deleteContact('${c.id}')" class="text-error hover:text-red-700 font-bold p-1">Delete</button>
+                        `;
+                        container.appendChild(div);
+                    });
+                }
+            } catch (err) {
+                console.error('Error loading contacts:', err);
+            }
+        }
+
+        // Add contact action
+        document.getElementById('add-contact-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contact-name').value.trim();
+            const phone = document.getElementById('contact-phone').value.trim();
+            const relationship = document.getElementById('contact-relationship').value.trim();
+
+            try {
+                const res = await fetch('/api/v1/safety/contacts', {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify({ name, phone, relationship })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    document.getElementById('add-contact-form').reset();
+                    loadContacts();
+                } else {
+                    alert(result.message || 'Failed to add contact');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error adding contact.');
+            }
+        });
+
+        // Delete contact action
+        async function deleteContact(id) {
+            if (!confirm('Are you sure you want to delete this contact?')) return;
+            try {
+                const res = await fetch(`/api/v1/safety/contacts/${id}`, {
+                    method: 'DELETE',
+                    headers: getHeaders()
+                });
+                loadContacts();
+            } catch (err) {
+                console.error(err);
+                alert('Error deleting contact.');
+            }
+        }
+
+        // Submit Safety Report action
+        document.getElementById('safety-report-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const incidentType = document.getElementById('report-type').value;
+            const description = document.getElementById('report-desc').value.trim();
+
+            try {
+                const res = await fetch('/api/v1/safety/report', {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify({
+                        incidentType,
+                        description,
+                        lat: 12.9716, // current coordinates (MG Road Bangalore)
+                        lng: 77.5946
+                    })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    alert('Community report submitted successfully. Thank you for making transit safer!');
+                    document.getElementById('safety-report-form').reset();
+                } else {
+                    alert(result.message || 'Failed to submit report');
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Error sending community report.');
+            }
+        });
+
+        // Safe now action
+        document.querySelector('button[class*="bg-primary"]').addEventListener('click', async () => {
+            if (confirm("Are you sure you want to end the emergency alert?")) {
+                const activeSos = localStorage.getItem('activeSos');
+                if (activeSos) {
+                    const sos = JSON.parse(activeSos);
+                    if (sos.id && sos.id !== 'mock-sos') {
+                        try {
+                            await fetch(`/api/v1/safety/sos/${sos.id}/resolve`, {
+                                method: 'POST',
+                                headers: getHeaders()
+                            });
+                        } catch (err) {
+                            console.error('Error resolving SOS:', err);
+                        }
+                    }
+                    localStorage.removeItem('activeSos');
+                }
+                alert("Status updated to 'Safe'. Emergency mode terminated.");
+                window.location.href = '/index.html';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', () => {
+            checkActiveSos();
+            loadContacts();
+        });
+    </script>
+</body></html>

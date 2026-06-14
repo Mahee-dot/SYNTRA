@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoveSmart - Route Details</title>
+<script src="/app.js"></script>
+<script>checkAuth();</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .journey-line {
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: -8px;
+            width: 2px;
+            background: repeating-linear-gradient(to bottom, #747780 0%, #747780 50%, transparent 50%, transparent 100%);
+            background-size: 2px 8px;
+        }
+        .journey-line-solid {
+            position: absolute;
+            left: 11px;
+            top: 24px;
+            bottom: -8px;
+            width: 2px;
+            background-color: #1F4072;
+        }
+        .glass-panel {
+            background: rgba(255, 253, 244, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "error": "#ba1a1a",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#dad9de",
+                        "surface-container-highest": "#e3e2e7",
+                        "on-tertiary-fixed": "#2d1600",
+                        "primary-fixed": "#d7e3ff",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed-dim": "#d2c78c",
+                        "outline": "#747780",
+                        "tertiary": "#422300",
+                        "background": "#FFFDF4",
+                        "on-background": "#1a1b1f",
+                        "primary": "#1F4072",
+                        "on-secondary-container": "#4e4719",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed": "#201c00",
+                        "primary-container": "#1F4072",
+                        "secondary-fixed": "#FFF3B4",
+                        "tertiary-container": "#613600",
+                        "on-error-container": "#93000a",
+                        "inverse-surface": "#2f3034",
+                        "surface-container-high": "#e8e7ec",
+                        "on-primary": "#ffffff",
+                        "surface-variant": "#e3e2e7",
+                        "on-surface-variant": "#43474f",
+                        "surface-tint": "#405e92",
+                        "surface-bright": "#faf9fe",
+                        "surface-container-low": "#f4f3f8",
+                        "surface-container": "#ffffff",
+                        "on-tertiary-fixed-variant": "#693c05",
+                        "inverse-on-surface": "#f1f0f5",
+                        "on-surface": "#1a1b1f",
+                        "inverse-primary": "#aac7ff",
+                        "secondary": "#675f2e",
+                        "on-tertiary-container": "#dea062",
+                        "tertiary-fixed-dim": "#fbb979",
+                        "primary-fixed-dim": "#aac7ff",
+                        "on-secondary-fixed-variant": "#4e4719",
+                        "outline-variant": "#E8E2C7",
+                        "tertiary-fixed": "#ffdcbf",
+                        "surface": "#ffffff",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#FFF3B4",
+                        "on-primary-fixed-variant": "#264679",
+                        "on-primary-fixed": "#001b3e",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#8fade6"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-md": "12px",
+                        "gutter": "12px",
+                        "container-margin": "20px",
+                        "stack-sm": "4px",
+                        "card-padding": "16px",
+                        "base": "8px",
+                        "stack-lg": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-lg": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "headline-xl": ["Plus Jakarta Sans"],
+                        "headline-lg-mobile": ["Plus Jakarta Sans"],
+                        "label-lg": ["Plus Jakarta Sans"],
+                        "label-md": ["Plus Jakarta Sans"],
+                        "body-lg": ["Plus Jakarta Sans"],
+                        "body-md": ["Plus Jakarta Sans"],
+                        "eta-display": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                        "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                        "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "eta-display": ["22px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-background text-on-background font-body-md min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-40 bg-background/80 glass-panel px-container-margin py-stack-md flex justify-between items-center border-b border-outline-variant/30">
+<div class="flex items-center gap-4">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-high transition-colors active:scale-95 duration-200" onclick="window.location.href='/routes.html'">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-semibold text-primary">Route Details</h1>
+</div>
+<div class="flex gap-2">
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-high">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-surface-container-high">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</header>
+<main class="flex-1 px-container-margin pb-32">
+<!-- Map Visualization Section -->
+<div class="mt-4 rounded-3xl overflow-hidden relative h-48 mb-stack-lg shadow-lg border border-outline-variant">
+<img class="w-full h-full object-cover" data-alt="A detailed, clean aerial map view of a city intersection featuring green parks, grey roads, and blue transit lines. The visual style is minimalist and modern, using the brand's sophisticated plum and cream palette for markers. Soft daylight lighting enhances the clarity and professional aesthetic of the navigation interface." data-location="MG Road, Bangalore" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCcKK8bc9umWQVF48hzN57gqfwW_wOw3isCnSQta0xUTTndUzrT7va_sqIpijKyoUkV5FbWfiRNO23pyCkeNJMaKZpd2h9DA867tQeLbvzfsVDNYg4P5X-k9_js7atVHb3IVmstdSsDmW_LamqEKC5n1EGm6SoVdg8jy1X25iFDB8hxsTMg0zSayaG-8QGSiRxhSlzg63_t9VPjd4S6EXguhNSROwjyRxFyVeKIdvsFckqNyFIbaT6wx448UgqTGWprIGLmMGF3P459"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"></div>
+<div class="absolute top-4 left-4 flex gap-2" id="route-badges">
+<span class="bg-primary text-on-primary px-3 py-1 rounded-full text-label-md font-label-md flex items-center gap-1 shadow-md">
+<span class="material-symbols-outlined text-[16px]">timer</span> <span id="route-duration">22 min</span>
+                </span>
+<span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-label-md font-label-md flex items-center gap-1 shadow-md border border-outline-variant/30">
+<span class="material-symbols-outlined text-[16px]">forest</span> <span id="route-carbon">1.2kg CO₂</span>
+                </span>
+</div>
+</div>
+<!-- Journey Timeline -->
+<section class="space-y-gutter relative">
+<h2 class="text-label-lg font-bold text-on-surface-variant uppercase tracking-wider">Journey Timeline</h2>
+<div id="timeline-steps" class="flex flex-col gap-0">
+<!-- Dynamic steps rendered here -->
+</div>
+</section>
+<!-- Fare Breakdown -->
+<section class="mt-stack-lg space-y-gutter">
+<h2 class="text-label-lg font-bold text-on-surface-variant uppercase tracking-wider">Fare Breakdown</h2>
+<div id="fare-breakdown-list" class="bg-surface rounded-3xl p-card-padding border border-outline-variant shadow-sm space-y-stack-md">
+<!-- Dynamic fares rendered here -->
+</div>
+</section>
+</main>
+<!-- Floating Action CTAs -->
+<div class="fixed bottom-0 left-0 right-0 p-container-margin pointer-events-none">
+<div class="max-w-md mx-auto flex flex-col items-center gap-4">
+<!-- Safety/SOS Quick Action -->
+<button class="pointer-events-auto self-end w-14 h-14 bg-error text-on-error rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-all duration-300">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">emergency</span>
+</button>
+<!-- Main Action CTA -->
+<button id="start-journey-btn" class="pointer-events-auto w-full bg-primary text-on-primary h-14 rounded-2xl font-bold flex items-center justify-center gap-2 shadow-2xl shadow-primary/40 active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined">play_circle</span>
+                Start Journey
+            </button>
+</div>
+</div>
+<!-- Micro-interaction Script -->
+<script>
+        const routeData = localStorage.getItem('selectedRoute');
+        if (!routeData) {
+            alert('No route selected. Redirecting back...');
+            window.location.href = '/routes.html';
+        }
+
+        const route = JSON.parse(routeData);
+
+        function renderDetails() {
+            // Update quick indicators
+            document.getElementById('route-duration').innerText = `${Math.round(route.totalDurationSeconds / 60)} min`;
+            document.getElementById('route-carbon').innerText = `${(route.co2Grams / 1000).toFixed(1)}kg CO₂`;
+
+            // Render Timeline Steps
+            const timeline = document.getElementById('timeline-steps');
+            timeline.innerHTML = '';
+
+            let accumMinutes = 0;
+            const startTime = new Date(); // assume starting now
+
+            route.segments.forEach((seg, i) => {
+                const segDurationMin = Math.round(seg.durationSeconds / 60);
+                const stepTime = new Date(startTime.getTime() + accumMinutes * 60000);
+                const stepTimeStr = stepTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                accumMinutes += segDurationMin;
+
+                const nextStepTime = new Date(startTime.getTime() + accumMinutes * 60000);
+                const nextStepTimeStr = nextStepTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                // Icons
+                let icon = 'directions_walk';
+                let bgClass = 'border-2 border-outline bg-background';
+                let textClass = 'text-primary';
+                let modeLabel = 'Walk';
+
+                if (seg.mode === 'metro') {
+                    icon = 'directions_subway';
+                    bgClass = 'bg-primary-container';
+                    textClass = 'text-on-primary';
+                    modeLabel = 'Metro Blue Line';
+                } else if (seg.mode === 'bus') {
+                    icon = 'directions_bus';
+                    bgClass = 'bg-primary-container';
+                    textClass = 'text-on-primary';
+                    modeLabel = `City Bus ${seg.transitDetails.routeNumber || ''}`;
+                } else if (seg.mode === 'cab') {
+                    icon = 'local_taxi';
+                    bgClass = 'bg-primary-container';
+                    textClass = 'text-on-primary';
+                    modeLabel = 'Cab (Uber/Ola)';
+                } else if (seg.mode === 'auto_rickshaw') {
+                    icon = 'electric_rickshaw';
+                    bgClass = 'bg-primary-container';
+                    textClass = 'text-on-primary';
+                    modeLabel = 'Auto Rickshaw';
+                } else if (seg.mode === 'local_train') {
+                    icon = 'train';
+                    bgClass = 'bg-primary-container';
+                    textClass = 'text-on-primary';
+                    modeLabel = 'Local Train';
+                }
+
+                const segmentDiv = document.createElement('div');
+                segmentDiv.className = 'relative flex gap-4 pb-8';
+                
+                // Content interior for transit modes
+                let cardInterior = '';
+                if (seg.mode !== 'walking') {
+                    cardInterior = `
+                        <div class="bg-surface rounded-2xl p-card-padding border border-outline-variant shadow-sm w-full mt-1">
+                            <div class="flex justify-between items-start mb-2">
+                                <div>
+                                    <p class="text-body-md font-bold text-primary">${modeLabel}</p>
+                                    <p class="text-label-md text-on-surface-variant">${seg.fromPoint.name} → ${seg.toPoint.name}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="text-body-md font-bold text-primary">${stepTimeStr}</p>
+                                    <p class="text-label-md text-on-surface-variant">${nextStepTimeStr}</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2 mt-stack-md pt-stack-md border-t border-outline-variant/50">
+                                <span class="material-symbols-outlined text-secondary text-[18px]">info</span>
+                                <p class="text-label-md font-label-md text-secondary">Est. Distance: ${(seg.distanceMeters/1000).toFixed(1)} km</p>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    cardInterior = `
+                        <div class="mt-1">
+                            <p class="text-body-md font-bold text-on-background">Walk ${segDurationMin} min (${seg.distanceMeters} m)</p>
+                            <p class="text-label-md text-on-surface-variant">to ${seg.toPoint.name}</p>
+                        </div>
+                    `;
+                }
+
+                segmentDiv.innerHTML = `
+                    <div class="flex flex-col items-center">
+                        <div class="w-6 h-6 rounded-full ${bgClass} flex items-center justify-center z-10">
+                            <span class="material-symbols-outlined text-[14px] ${textClass}">${icon}</span>
+                        </div>
+                        <div class="journey-line-solid"></div>
+                    </div>
+                    <div class="flex-1">
+                        ${cardInterior}
+                    </div>
+                `;
+                timeline.appendChild(segmentDiv);
+            });
+
+            // Arrive step
+            const destTime = new Date(startTime.getTime() + accumMinutes * 60000);
+            const destTimeStr = destTime.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const arriveDiv = document.createElement('div');
+            arriveDiv.className = 'relative flex gap-4';
+            arriveDiv.innerHTML = `
+                <div class="flex flex-col items-center">
+                    <div class="w-6 h-6 rounded-full bg-error flex items-center justify-center z-10 shadow-lg shadow-error/20">
+                        <span class="material-symbols-outlined text-[14px] text-on-error" style="font-variation-settings: 'FILL' 1;">location_on</span>
+                    </div>
+                </div>
+                <div class="flex-1 mt-0.5">
+                    <p class="text-body-md font-bold text-primary">Arrive at Destination</p>
+                    <p class="text-label-md font-bold text-primary">${destTimeStr}</p>
+                </div>
+            `;
+            timeline.appendChild(arriveDiv);
+
+            // Render Fare Breakdown
+            const fareList = document.getElementById('fare-breakdown-list');
+            fareList.innerHTML = '';
+
+            route.segments.forEach(seg => {
+                const name = seg.mode === 'metro' ? 'Metro Transit' :
+                             seg.mode === 'bus' ? 'City Bus' :
+                             seg.mode === 'cab' ? 'Cab ride' :
+                             seg.mode === 'auto_rickshaw' ? 'Auto Rickshaw' :
+                             seg.mode === 'walking' ? 'Walk' : 'Transit';
+                
+                const item = document.createElement('div');
+                item.className = 'flex justify-between items-center';
+                item.innerHTML = `
+                    <span class="text-body-md text-on-surface-variant capitalize">${name}</span>
+                    <span class="text-body-md font-bold text-on-background">₹${seg.fareMin || 0}</span>
+                `;
+                fareList.appendChild(item);
+            });
+
+            // Append total
+            const totalDiv = document.createElement('div');
+            totalDiv.className = 'pt-stack-md border-t border-outline-variant flex justify-between items-center';
+            totalDiv.innerHTML = `
+                <span class="text-body-lg font-bold text-primary">Total Estimated</span>
+                <span class="text-headline-md font-bold text-primary">₹${route.fareEstimateMin}</span>
+            `;
+            fareList.appendChild(totalDiv);
+        }
+
+        // Wire Start Journey
+        document.getElementById('start-journey-btn').addEventListener('click', async () => {
+            try {
+                document.getElementById('start-journey-btn').disabled = true;
+                document.getElementById('start-journey-btn').innerText = 'Starting Journey...';
+
+                const res = await fetch('/api/v1/journeys', {
+                    method: 'POST',
+                    headers: getHeaders(),
+                    body: JSON.stringify({
+                        routeId: route.id,
+                        origin: route.origin,
+                        destination: route.destination
+                    })
+                });
+                const result = await res.json();
+                if (result.success && result.data) {
+                    localStorage.setItem('activeJourney', JSON.stringify(result.data));
+                    window.location.href = '/live-navigation.html';
+                } else {
+                    alert(result.message || 'Failed to start journey');
+                    document.getElementById('start-journey-btn').disabled = false;
+                    document.getElementById('start-journey-btn').innerText = 'Start Journey';
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error starting journey.');
+                document.getElementById('start-journey-btn').disabled = false;
+                document.getElementById('start-journey-btn').innerText = 'Start Journey';
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', renderDetails);
+
+        // Simple scroll observer for sticky header behavior
+        const header = document.querySelector('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 10) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        });
+    </script>
+</body></html>

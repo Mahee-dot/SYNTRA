@@ -1,0 +1,148 @@
+version: '3.9'
+
+services:
+  # ── Application ─────────────────────────────────────────────────────────────
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      target: development
+    container_name: synttra_api
+    restart: unless-stopped
+    ports:
+      - '${PORT:-3000}:3000'
+    environment:
+      NODE_ENV: development
+      PORT: 3000
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USERNAME: ${DB_USERNAME:-synttra}
+      DB_PASSWORD: ${DB_PASSWORD:-synttra_dev_pass}
+      DB_NAME: ${DB_NAME:-synttra_db}
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      RABBITMQ_URL: amqp://synttra:synttra_pass@rabbitmq:5672
+    env_file:
+      - .env
+    volumes:
+      - ./src:/app/src
+      - ./test:/app/test
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - synttra_net
+
+  # ── PostgreSQL + PostGIS ─────────────────────────────────────────────────────
+  postgres:
+    image: postgis/postgis:16-3.4-alpine
+    container_name: synttra_postgres
+    restart: unless-stopped
+    ports:
+      - '${DB_EXPOSE_PORT:-5432}:5432'
+    environment:
+      POSTGRES_USER: ${DB_USERNAME:-synttra}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-synttra_dev_pass}
+      POSTGRES_DB: ${DB_NAME:-synttra_db}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./src/database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${DB_USERNAME:-synttra} -d ${DB_NAME:-synttra_db}']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - synttra_net
+
+  # ── Redis ────────────────────────────────────────────────────────────────────
+  redis:
+    image: redis:7-alpine
+    container_name: synttra_redis
+    restart: unless-stopped
+    ports:
+      - '${REDIS_EXPOSE_PORT:-6379}:6379'
+    command: >
+      redis-server
+      --appendonly yes
+      --maxmemory 512mb
+      --maxmemory-policy allkeys-lru
+      --requirepass ${REDIS_PASSWORD:-}
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 10s
+      timeout: 5s
+      retries: 3
+    networks:
+      - synttra_net
+
+  # ── RabbitMQ ──────────────────────────────────────────────────────────────────
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    container_name: synttra_rabbitmq
+    restart: unless-stopped
+    ports:
+      - '5672:5672'
+      - '15672:15672'   # Management UI
+    environment:
+      RABBITMQ_DEFAULT_USER: ${RABBITMQ_USER:-synttra}
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASS:-synttra_pass}
+      RABBITMQ_DEFAULT_VHOST: /
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    healthcheck:
+      test: ['CMD', 'rabbitmq-diagnostics', 'ping']
+      interval: 15s
+      timeout: 10s
+      retries: 5
+    networks:
+      - synttra_net
+
+  # ── pgAdmin (Dev only) ────────────────────────────────────────────────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: synttra_pgadmin
+    restart: unless-stopped
+    ports:
+      - '5050:80'
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@synttra.dev
+      PGADMIN_DEFAULT_PASSWORD: admin
+    depends_on:
+      - postgres
+    networks:
+      - synttra_net
+    profiles:
+      - dev-tools
+
+  # ── Redis Commander (Dev only) ────────────────────────────────────────────────
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    container_name: synttra_redis_commander
+    restart: unless-stopped
+    ports:
+      - '8081:8081'
+    environment:
+      REDIS_HOSTS: local:redis:6379
+    depends_on:
+      - redis
+    networks:
+      - synttra_net
+    profiles:
+      - dev-tools
+
+volumes:
+  postgres_data:
+  redis_data:
+  rabbitmq_data:
+
+networks:
+  synttra_net:
+    driver: bridge

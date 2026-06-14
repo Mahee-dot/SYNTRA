@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en" style=""><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>MoveSmart - Route Options</title>
+<script src="/app.js"></script>
+<script>checkAuth();</script>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .route-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .route-card:active {
+            transform: scale(0.98);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 0px;
+            background: transparent;
+        }
+    </style>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "background": "#FFFDF4",
+                    "on-background": "#1A1C1E",
+                    "primary": "#1F4072",
+                    "on-primary": "#FFFFFF",
+                    "primary-container": "#D6E3FF",
+                    "on-primary-container": "#001B3E",
+                    "secondary": "#E8B923",
+                    "on-secondary": "#000000",
+                    "secondary-container": "#FFF3B4",
+                    "on-secondary-container": "#251A00",
+                    "surface": "#FFFFFF",
+                    "on-surface": "#1A1C1E",
+                    "surface-variant": "#E8E2C7",
+                    "on-surface-variant": "#47473A",
+                    "outline": "#787769",
+                    "outline-variant": "#C8C7B6",
+                    "surface-container-low": "#FFFDF4",
+                    "surface-container": "#F5F3E7",
+                    "surface-container-high": "#EFEBD9",
+                    "surface-container-highest": "#E8E2C7",
+                    "surface-container-lowest": "#FFFFFF",
+                    "error": "#BA1A1A",
+                    "success": "#2D6A4F"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-md": "12px",
+                    "gutter": "12px",
+                    "container-margin": "20px",
+                    "stack-sm": "4px",
+                    "card-padding": "16px",
+                    "base": "8px",
+                    "stack-lg": "24px"
+            },
+            "fontFamily": {
+                    "headline-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-xl": ["Plus Jakarta Sans"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "label-lg": ["Plus Jakarta Sans"],
+                    "label-md": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"],
+                    "body-md": ["Plus Jakarta Sans"],
+                    "eta-display": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "headline-lg": ["32px", {"lineHeight": "40px", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-xl": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "eta-display": ["22px", {"lineHeight": "24px", "letterSpacing": "-0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+<!-- Top App Bar -->
+<header class="sticky top-0 z-50 bg-background/80 backdrop-blur-md flex justify-between items-center w-full px-container-margin py-stack-md border-b border-outline-variant/30">
+<div class="flex items-center gap-3">
+<button class="p-2 -ml-2 hover:bg-surface-container rounded-full transition-colors" onclick="window.location.href='/index.html'">
+<span class="material-symbols-outlined text-primary">arrow_back</span>
+</button>
+<h1 class="text-headline-md font-bold text-on-background">Route Options</h1>
+</div>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-full border border-outline hover:bg-surface-container transition-colors">
+<span class="text-label-md font-label-md text-primary">Edit</span>
+<span class="material-symbols-outlined text-primary text-[18px]">edit</span>
+</button>
+</header>
+<!-- Content Area -->
+<main class="flex-1 px-container-margin pb-32">
+<!-- Search Context Header -->
+<section class="mt-4 mb-stack-lg p-4 bg-surface border border-outline-variant rounded-xl">
+<div class="flex items-center gap-4">
+<div class="flex flex-col items-center gap-1">
+<div class="w-2.5 h-2.5 rounded-full border-2 border-primary"></div>
+<div class="w-0.5 h-6 bg-outline-variant border-dashed border-l"></div>
+<span class="material-symbols-outlined text-primary text-[18px]" style="font-variation-settings: 'FILL' 1;">location_on</span>
+</div>
+<div class="flex-1">
+<div class="mb-3">
+<p class="text-label-md font-label-md text-on-surface-variant">From</p>
+<p class="text-body-md font-body-md font-bold text-on-background" id="from-address">Home</p>
+</div>
+<div>
+<p class="text-label-md font-label-md text-on-surface-variant">To</p>
+<p class="text-body-md font-body-md font-bold text-on-background" id="to-address">College</p>
+</div>
+</div>
+</div>
+</section>
+<div class="sticky top-[72px] z-40 bg-background/95 backdrop-blur-sm -mx-container-margin px-container-margin py-3 mb-4 overflow-x-auto custom-scrollbar flex gap-2 items-center">
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-on-primary whitespace-nowrap shadow-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="text-label-lg">Recommended</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-secondary-container text-on-secondary-container whitespace-nowrap border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">bolt</span>
+<span class="text-label-lg">Fastest</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container text-on-surface whitespace-nowrap border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">payments</span>
+<span class="text-label-lg">Cheapest</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container text-on-surface whitespace-nowrap border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">eco</span>
+<span class="text-label-lg">Greenest</span>
+</button>
+<button class="flex items-center gap-1.5 px-4 py-2 rounded-full bg-surface-container text-on-surface whitespace-nowrap border border-outline-variant">
+<span class="material-symbols-outlined text-[18px]">security</span>
+<span class="text-label-lg">Safest</span>
+</button>
+</div>
+<!-- Route Cards List -->
+<div id="routes-list" class="space-y-stack-md">
+<!-- Route 1: Fastest -->
+<div class="route-card bg-surface p-card-padding rounded-2xl shadow-sm border border-outline-variant hover:border-primary/40 cursor-pointer">
+<div class="flex justify-between items-start mb-stack-md">
+<div class="flex flex-col">
+<h3 class="text-eta-display font-eta-display text-primary">35 min</h3>
+</div>
+<div class="text-right">
+<p class="text-headline-md font-headline-md text-on-background">₹65</p>
+<div class="flex items-center gap-1 text-[11px] font-bold text-success justify-end">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>92% Safety</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_subway</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="material-symbols-outlined text-[20px]">directions_car</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="material-symbols-outlined text-[20px]">directions_walk</span>
+</div>
+<div class="pt-stack-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">eco</span>
+<p class="text-label-md font-label-md text-on-surface-variant">1.4 kg CO₂</p>
+</div>
+<button class="text-primary font-bold text-label-lg flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Route 2: Cheapest -->
+<div class="route-card bg-surface p-card-padding rounded-2xl shadow-sm border border-outline-variant hover:border-primary/40 cursor-pointer">
+<div class="flex justify-between items-start mb-stack-md">
+<div class="flex flex-col">
+<h3 class="text-eta-display font-eta-display text-primary">50 min</h3>
+</div>
+<div class="text-right">
+<p class="text-headline-md font-headline-md text-on-background">₹15</p>
+<div class="flex items-center gap-1 text-[11px] font-bold text-success justify-end">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>85% Safety</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_bus</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="material-symbols-outlined text-[20px]">directions_walk</span>
+</div>
+<div class="pt-stack-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">eco</span>
+<p class="text-label-md font-label-md text-on-surface-variant">0.5 kg CO₂</p>
+</div>
+<button class="text-primary font-bold text-label-lg flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Route 3: Greenest -->
+<div class="route-card bg-surface p-card-padding rounded-2xl shadow-sm border-2 border-success/30 cursor-pointer relative">
+<div class="flex justify-between items-start mb-stack-md mt-2">
+<div class="flex flex-col">
+<h3 class="text-eta-display font-eta-display text-primary">45 min</h3>
+</div>
+<div class="text-right">
+<p class="text-headline-md font-headline-md text-on-background">₹25</p>
+<div class="flex items-center gap-1 text-[11px] font-bold text-success justify-end">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>90% Safety</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_subway</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="material-symbols-outlined text-[20px]">directions_walk</span>
+</div>
+<div class="pt-stack-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-success text-[18px]" style="font-variation-settings: 'FILL' 1;">eco</span>
+<p class="text-label-md font-label-md text-success font-bold">0.2 kg CO₂</p>
+</div>
+<button class="text-primary font-bold text-label-lg flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Route 4: Comfort -->
+<div class="route-card bg-surface p-card-padding rounded-2xl shadow-sm border border-outline-variant hover:border-primary/40 cursor-pointer">
+<div class="flex justify-between items-start mb-stack-md">
+<div class="flex flex-col">
+<h3 class="text-eta-display font-eta-display text-primary">40 min</h3>
+</div>
+<div class="text-right">
+<p class="text-headline-md font-headline-md text-on-background">₹120</p>
+<div class="flex items-center gap-1 text-[11px] font-bold text-success justify-end">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+<span>95% Safety</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">local_taxi</span>
+</div>
+<div class="pt-stack-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">eco</span>
+<p class="text-label-md font-label-md text-on-surface-variant">3.5 kg CO₂</p>
+</div>
+<button class="text-primary font-bold text-label-lg flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+<!-- Route 5: Safest -->
+<div class="route-card bg-surface p-card-padding rounded-2xl shadow-sm border-2 border-primary/20 cursor-pointer relative overflow-hidden">
+<div class="flex justify-between items-start mb-stack-md mt-2">
+<div class="flex flex-col">
+<h3 class="text-eta-display font-eta-display text-primary">42 min</h3>
+</div>
+<div class="text-right">
+<p class="text-headline-md font-headline-md text-on-background">₹45</p>
+<div class="flex items-center gap-1 text-[11px] font-bold text-primary justify-end">
+<span class="material-symbols-outlined text-[14px]" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span>98% Safety</span>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+<span class="material-symbols-outlined text-[20px]">directions_subway</span>
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+<span class="material-symbols-outlined text-[20px]">electric_rickshaw</span>
+</div>
+<div class="pt-stack-md border-t border-outline-variant flex justify-between items-center">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-on-surface-variant text-[18px]">eco</span>
+<p class="text-label-md font-label-md text-on-surface-variant">1.2 kg CO₂</p>
+</div>
+<button class="text-primary font-bold text-label-lg flex items-center gap-1">
+                        Details <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Bottom Action Bar -->
+<div class="fixed bottom-0 left-0 w-full px-container-margin pb-24 pt-4 bg-gradient-to-t from-background via-background/95 to-transparent z-40">
+<button class="w-full h-14 bg-primary text-on-primary rounded-full font-headline-md flex items-center justify-center gap-2 shadow-lg active:scale-95 transition-transform">
+<span>Compare Routes</span>
+<span class="material-symbols-outlined">compare_arrows</span>
+</button>
+</div>
+<!-- Bottom Navigation Bar (Shell) -->
+<nav class="fixed bottom-0 w-full z-50 bg-surface border-t border-outline-variant flex justify-around items-center px-4 pb-6 pt-2">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="text-label-md font-label-md mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-primary font-bold bg-secondary-container rounded-full p-2 px-5 transition-all duration-300 scale-90" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">directions_transit</span>
+<span class="text-label-md font-label-md mt-1">Routes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">security</span>
+<span class="text-label-md font-label-md mt-1">Safety</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="text-label-md font-label-md mt-1">Profile</span>
+</a>
+</nav>
+<script>
+        function renderRoutes() {
+            const routesData = localStorage.getItem('lastPlannedRoutes');
+            const queryData = localStorage.getItem('routeQuery');
+
+            if (!routesData || !queryData) {
+                alert('No planned routes found. Redirecting to home...');
+                window.location.href = '/index.html';
+                return;
+            }
+
+            const routes = JSON.parse(routesData);
+            const query = JSON.parse(queryData);
+
+            document.getElementById('from-address').innerText = query.origin.address;
+            document.getElementById('to-address').innerText = query.destination.address;
+
+            const listContainer = document.getElementById('routes-list');
+            listContainer.innerHTML = '';
+
+            routes.forEach((route, index) => {
+                const durationMin = Math.round(route.totalDurationSeconds / 60);
+                const fareMin = route.fareEstimateMin;
+                const co2Kg = (route.co2Grams / 1000).toFixed(1);
+                const safety = route.safetyScore;
+                
+                // Build mode icons
+                let modesHtml = '';
+                route.segments.forEach((seg, i) => {
+                    let icon = 'directions_walk';
+                    if (seg.mode === 'metro') icon = 'directions_subway';
+                    else if (seg.mode === 'bus') icon = 'directions_bus';
+                    else if (seg.mode === 'cab') icon = 'local_taxi';
+                    else if (seg.mode === 'auto_rickshaw') icon = 'electric_rickshaw';
+                    else if (seg.mode === 'local_train') icon = 'train';
+
+                    modesHtml += `<span class="material-symbols-outlined text-[20px]">${icon}</span>`;
+                    if (i < route.segments.length - 1) {
+                        modesHtml += `<span class="material-symbols-outlined text-[16px] text-gray-400">chevron_right</span>`;
+                    }
+                });
+
+                // Styling highlights based on category
+                let borderClass = 'border-outline-variant';
+                let tagHtml = '';
+                if (route.category === 'FASTEST') {
+                    borderClass = 'border-secondary-container';
+                    tagHtml = `<div class="absolute top-2 right-2 bg-secondary text-primary text-[9px] font-bold px-2 py-0.5 rounded-full">FASTEST</div>`;
+                } else if (route.category === 'CHEAPEST') {
+                    borderClass = 'border-emerald-200';
+                    tagHtml = `<div class="absolute top-2 right-2 bg-emerald-100 text-emerald-800 text-[9px] font-bold px-2 py-0.5 rounded-full">CHEAPEST</div>`;
+                } else if (route.category === 'GREENEST') {
+                    borderClass = 'border-success/30';
+                    tagHtml = `<div class="absolute top-2 right-2 bg-green-100 text-success text-[9px] font-bold px-2 py-0.5 rounded-full">GREENEST</div>`;
+                } else if (route.category === 'SAFEST') {
+                    borderClass = 'border-primary/20';
+                    tagHtml = `<div class="absolute top-2 right-2 bg-primary text-on-primary text-[9px] font-bold px-2 py-0.5 rounded-full">SAFEST</div>`;
+                }
+
+                const card = document.createElement('div');
+                card.className = `route-card bg-surface p-card-padding rounded-2xl shadow-sm border-2 ${borderClass} hover:border-primary/40 cursor-pointer relative`;
+                card.innerHTML = `
+                    ${tagHtml}
+                    <div class="flex justify-between items-start mb-stack-md mt-2">
+                        <div class="flex flex-col">
+                            <h3 class="text-eta-display font-eta-display text-primary">${durationMin} min</h3>
+                            <p class="text-[10px] text-on-surface-variant">${(route.totalDistanceMeters/1000).toFixed(1)} km • ${route.transferCount} transfers</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-headline-md font-headline-md text-on-background">₹${fareMin}</p>
+                            <div class="flex items-center gap-1 text-[11px] font-bold text-success justify-end">
+                                <span class="material-symbols-outlined text-[14px]">verified</span>
+                                <span>${safety}% Safety</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 mb-stack-md text-on-surface-variant">
+                        ${modesHtml}
+                    </div>
+                    <div class="pt-stack-md border-t border-outline-variant flex justify-between items-center">
+                        <div class="flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-success text-[18px]">eco</span>
+                            <p class="text-label-md font-label-md text-success font-bold">${co2Kg} kg CO₂</p>
+                        </div>
+                        <button class="text-primary font-bold text-label-lg flex items-center gap-1">
+                            Details <span class="material-symbols-outlined text-[18px]">chevron_right</span>
+                        </button>
+                    </div>
+                `;
+
+                card.addEventListener('click', () => {
+                    localStorage.setItem('selectedRoute', JSON.stringify(route));
+                    window.location.href = '/route-details.html';
+                });
+
+                listContainer.appendChild(card);
+            });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderRoutes);
+    </script>
+</body></html>
